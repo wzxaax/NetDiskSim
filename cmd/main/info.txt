@@ -1,0 +1,24 @@
+MD5 是一种常见的哈希算法，把任意数据转换成固定长度的字符串【32位十六进制字符串】
+这种字符串叫：哈希值 / 摘要
+
+MD5 主要用于 数据完整性校验
+
+
+数据库优化方案（针对 NetDiskSim 项目当前情况）：
+
+1. 数据库解耦（分离物理文件与逻辑文件规则）
+   - 现状：当前 `file_meta` 表混合了物理文件属性（file_path, file_size, file_md5）和用户逻辑文件属性（user_id, file_name, status）。在“秒传”场景下，只要有不同用户上传同一个文件，就会产生大量冗余记录（相同的 size 和 path 被反复存储）。
+   - 优化：拆分为 `files` 物理文件表（主键、file_md5、file_size、file_path）与 `user_files` 用户文件关联表（主键、user_id、file_id、file_name、status）。
+
+2. 添加针对性的索引 (提升查询速度)
+   - 分析 `service/list.go` 和 `upload.go`：
+   - 高频查询 1: `WHERE user_id = ?`（获取文件列表用），应为 `user_id` 添加索引。
+   - 高频查询 2: `WHERE file_md5 = ?`（校验秒传和文件关联时），应为 `file_md5` 添加唯一索引或普通加速索引。
+
+3. 优化 LIKE 模糊查询 (消除全表扫描)
+   - 现状：在 `service/list.go` 分类检索时，使用了如 `file_name LIKE '%.png' OR file_name LIKE '%.jpg'` 的后缀匹配。这类查询无法命中索引，会导致全表扫描，严重拖慢性能。
+   - 优化：在数据库表中新增一列 `file_ext`（扩展名）或 `file_category`（例如设定 1=image, 2=video, 3=doc, 4=other）。在用户上传时解析并入库，查询时使用 `WHERE user_id=? AND file_category=?`，并结合联合索引 `(user_id, file_category)`。
+
+4. 数据库连接池参数优化
+   - 现状：`database/mysql.go` 中最大打开连接数为 20，最大空闲连接数为 10。
+   - 优化：将 `SetMaxOpenConns` 和 `SetMaxIdleConns` 的值调大（如 100/50），并移入配置文件进行管理，以应对较高并发量。

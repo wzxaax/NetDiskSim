@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>网盘</title>
+    <link rel="stylesheet" href="/static/test-style.css">
+</head>
+
+<body>
+
+    <h1>网盘</h1>
+
+    <p><span id="toggleUserOption">未登录</span></p>
+    <script>
+        const userName = localStorage.getItem('userName');
+        if (userName) {
+            document.getElementById('toggleUserOption').textContent = userName;
+        } else {
+            document.getElementById('toggleUserOption').textContent = "未登录";
+        }
+    </script>
+
+    <div id="UserOptions" class="options">
+        <div class="option" id="logoutOption">退出登录</div>
+        <div class="option">其他操作</div>
+    </div>
+
+    <script>
+        const logoutButton = document.getElementById('logoutOption');
+        logoutButton.addEventListener('click', () => {
+            if (userName) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('userName');
+                alert("已退出登录")
+                window.location.href = "/templates/test.html"
+            }
+        })
+    </script>
+
+    <div class="auth-box">
+        <button onclick="window.location.href='/templates/register.html'">注册</button>
+        <button onclick="window.location.href='/templates/login.html'">登录</button>
+    </div>
+    <script>
+        const toggleText = document.getElementById('toggleUserOption');
+        const options = document.getElementById('UserOptions');
+
+        toggleText.addEventListener('click', () => {
+            if (options.style.display === 'none' || options.style.display === '') {
+                options.style.display = 'block';
+            } else {
+                options.style.display = 'none';
+            }
+        });
+    </script>
+
+    <div class="container">
+        <!-- 上传区域 -->
+        <div class="upload-section">
+            <h2>上传文件</h2>
+            <div class="upload-controls">
+                <input type="file" id="fileInput" multiple>
+                <button onclick="startUpload(document.getElementById('fileInput').files)">上传</button>
+            </div>
+            <!-- 上传任务列表容器 -->
+            <div id="uploadQueueList" style="margin-top: 15px;"></div>
+        </div>
+
+        <!-- 搜索分类区域 -->
+        <div class="filter-section" style="margin-top: 80px; margin-bottom: 30px; padding: 0;">
+            <div class="search-bar" style="margin-bottom: 10px;">
+                <input type="text" id="searchInput" placeholder="搜索我的文件..."
+                    style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;"
+                    onkeypress="if(event.keyCode==13) handleSearch()">
+            </div>
+            <div class="category-tabs" style="display: flex; gap: 10px;">
+                <div class="category-tab active" data-type="all" onclick="setCategory('all')"
+                    style="cursor:pointer; padding: 5px 15px; border-radius: 20px; font-size: 14px; background: #f0f0f0;">
+                    全部</div>
+                <div class="category-tab" data-type="image" onclick="setCategory('image')"
+                    style="cursor:pointer; padding: 5px 15px; border-radius: 20px; font-size: 14px; background: #f0f0f0;">
+                    图片</div>
+                <div class="category-tab" data-type="video" onclick="setCategory('video')"
+                    style="cursor:pointer; padding: 5px 15px; border-radius: 20px; font-size: 14px; background: #f0f0f0;">
+                    视频</div>
+                <div class="category-tab" data-type="doc" onclick="setCategory('doc')"
+                    style="cursor:pointer; padding: 5px 15px; border-radius: 20px; font-size: 14px; background: #f0f0f0;">
+                    文档</div>
+                <div class="category-tab" data-type="other" onclick="setCategory('other')"
+                    style="cursor:pointer; padding: 5px 15px; border-radius: 20px; font-size: 14px; background: #f0f0f0;">
+                    其他</div>
+            </div>
+        </div>
+
+        <!-- 文件列表区域 -->
+        <div class="filelist-section">
+            <h2>我的文件</h2>
+            <ul id="fileList"></ul>
+            <!-- 分页控制 -->
+            <div id="pagination" style="margin-top: 25px; text-align: center; display: none;">
+                <button id="prevPage" onclick="changePage(-1)" style="padding: 5px 15px;">上一页</button>
+                <span id="pageInfo" style="margin: 0 15px; font-size: 14px; color: #666;">第 1 页</span>
+                <button id="nextPage" onclick="changePage(1)" style="padding: 5px 15px;">下一页</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/spark-md5@3.0.2/spark-md5.min.js"></script>
+    <script src="/static/common.js"></script>
+    <script src="/static/upload.js"></script>
+    <script src="/static/filelist.js"></script>
+
+</body>
+
+</html>

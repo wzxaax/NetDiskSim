@@ -1,0 +1,2 @@
+1)
+curl.exe  -X POST http://localhost:8080/file/upload/init -H "Content-Type: application/json" -d '{\"fileName\":\"test.mp4\",\"fileSize\":10485760,\"fileMD5\":\"abcd1234\"}'

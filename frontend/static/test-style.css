@@ -1,0 +1,252 @@
+/* 通用样式 */
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background-color: #e6f0ff;
+}
+
+/* 标题样式 */
+h1,
+h2 {
+    text-align: center;
+    color: #1E3A8A;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #1E90FF, #00BFFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow:
+        3px 3px 3px rgba(0, 191, 255, 0.3),
+        5px 5px 5px rgba(0, 191, 255, 0.2),
+        7px 7px 7px rgba(0, 191, 255, 0.1);
+}
+
+#toggleUserOption {
+    color: blue;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-left: 100px;
+    font-size: 28px;
+}
+
+/* 下拉选项容器样式 */
+.options {
+    display: none;
+    /* 默认隐藏 */
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: 200px;
+    background-color: #f9f9f9;
+}
+
+/* 每个选项的样式 */
+.option {
+    padding: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* 悬停时选项的背景色 */
+.option:hover {
+    background-color: #e0e0e0;
+}
+
+
+/* 灰色长形框，占满整个宽度 */
+.auth-box {
+    background-color: #f0f0f0;
+    /* 灰色背景 */
+    padding: 10px 20px;
+    /* 增加左右内边距 */
+    width: 20%;
+    /* 宽度占满整个屏幕 */
+    display: flex;
+    justify-content: flex-end;
+    /* 按钮靠右对齐 */
+    align-items: center;
+    /* 垂直居中对齐 */
+    box-sizing: border-box;
+    /* 包括padding在内 */
+    border-radius: 5px;
+    /* 边框圆角 */
+    box-shadow: 2px 5px rgba(0, 0, 0, 0.1);
+    /* 添加阴影 */
+    border-left: 100px solid #4CAF50;
+    /* 左侧绿色边框，增加视觉区分 */
+    margin-left: auto;
+    /* 将框推向右侧 */
+    margin-right: 120px;
+}
+
+/* 左侧内容样式 */
+.auth-box .left-section {
+    font-size: 18px;
+    font-weight: bold;
+    color: #4CAF50;
+    /* 绿色字体 */
+    margin-right: 30px;
+    /* 为右侧按钮留空间 */
+}
+
+/* 按钮样式 */
+.auth-box button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background-color: #f0f0f0;
+    /* 背景色与灰色框一致 */
+    color: green;
+    /* 字体颜色为绿色 */
+    border-radius: 5px;
+    margin-left: 20px;
+    /* 增加按钮之间的间距 */
+    transition: background-color 0.3s ease;
+    /* 添加按钮悬停动画 */
+}
+
+/* 按钮悬停效果 */
+.auth-box button:hover {
+    background-color: #e0e0e0;
+    /* 悬停时按钮颜色稍微深一点 */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 60px auto;
+    background: #fff;
+    padding: 20px 40px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+/* 上传区域 */
+.upload-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 20px;
+}
+
+.filelist-section h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.upload-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+}
+
+input[type="file"] {
+    display: block;
+    font-size: 17px;
+    margin-bottom: 1px;
+    padding: 10px 50px;
+    cursor: pointer;
+    border: 2px solid #1E90FF;
+    border-radius: 30px;
+    background-color: #D0F0FF;
+}
+
+button {
+    padding: 8px 16px;
+    font-size: 22px;
+    cursor: pointer;
+    background-color: #4CAF50;
+    border: none;
+    color: #fff;
+    border-radius: 4px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* 文件列表 */
+ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9f9f9;
+    margin-bottom: 2px;
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    /* 同时也稍微减小圆角，配合紧凑布局 */
+}
+
+li button {
+    font-size: 15px;
+    padding: 5px 15px;
+}
+/* 上传任务列表容器 */
+#uploadQueueList {
+    margin-top: 15px;
+}
+
+/* 搜索分类区域 */
+.filter-section {
+    margin-top: 80px;
+    margin-bottom: 30px;
+    padding: 0;
+}
+
+/* 搜索栏 */
+.search-bar {
+    margin-bottom: 10px;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* 分类标签容器 */
+.category-tabs {
+    display: flex;
+    gap: 10px;
+}
+
+/* 分类标签 */
+.category-tab {
+    cursor: pointer;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    background: #f0f0f0;
+}
+
+/* 分页控制 */
+#pagination {
+    margin-top: 25px;
+    text-align: center;
+    display: none;
+}
+
+#pagination button {
+    padding: 5px 15px;
+}
+
+#pageInfo {
+    margin: 0 15px;
+    font-size: 14px;
+    color: #666;
+}
